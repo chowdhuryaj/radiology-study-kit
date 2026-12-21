@@ -40,23 +40,36 @@ def pairs(doc):
     return result
 
 
-def render(page, figure, output, mark, minimum=.08):
+def render(page, figure, output, mark, minimum=.08, detail=False):
     boxes = figures(page, minimum)
     if not 1 <= figure <= len(boxes):
         raise ValueError('No such figure. Inspect the original page.')
     r = boxes[figure-1]
     if r.get_area() > .94 * page.rect.get_area():
         raise ValueError('Likely full-page scan. Inspect manually for answers and crop safely.')
+    if detail and not mark:
+        raise ValueError("A detail view requires a verified mark.")
     if mark:
         x,y,w,h = mark
         if not (0 < w <= 100 and 0 < h <= 100 and w/2 <= x <= 100-w/2 and h/2 <= y <= 100-h/2):
             raise ValueError('Target is outside the image.')
         box = pymupdf.Rect(r.x0+(x-w/2)*r.width/100,r.y0+(y-h/2)*r.height/100,
                            r.x0+(x+w/2)*r.width/100,r.y0+(y+h/2)*r.height/100)
-        # In-memory overlay only. Never save the source PDF.
-        page.draw_oval(box * page.derotation_matrix, color=(1,.65,0), width=2)
+        if detail:
+            margin = max(box.width, box.height)
+            r = (box + (-margin, -margin, margin, margin)) & r
     scale = min(300/72, 3000/max(r.width, r.height))
     pix = page.get_pixmap(matrix=pymupdf.Matrix(scale,scale),clip=r,alpha=False,annots=False)
+    if mark:
+        # Mark only the output pixels so a subsequent blind render stays clean.
+        from math import cos, sin, tau
+        cx, cy = (box.x0 + box.x1)*scale/2 - pix.x, (box.y0 + box.y1)*scale/2 - pix.y
+        rx, ry = box.width*scale/2, box.height*scale/2
+        steps = max(32, int(tau * max(rx, ry)) + 1)
+        for i in range(steps):
+            x = round(cx + rx*cos(i*tau/steps))
+            y = round(cy + ry*sin(i*tau/steps))
+            pix.set_rect(pymupdf.IRect(x-2+pix.x,y-2+pix.y,x+3+pix.x,y+3+pix.y), (255,166,0))
     if output.suffix.lower() != '.png':
         raise ValueError('Choose a new PNG path.')
     with output.open('xb') as f:
@@ -72,10 +85,13 @@ def main():
     p.add_argument('--panels',action='store_true',help='Include small article panels in PDF drawing order')
     p.add_argument('--figure',type=int,default=1)
     p.add_argument('--out',type=Path)
+    p.add_argument('--detail',action='store_true',help='Crop around a feedback mark with surrounding context')
     p.add_argument('--mark',nargs=4,type=float,metavar=('X','Y','W','H'))
     a=p.parse_args()
     if a.case is not None and a.page is not None:
         p.error('Choose a case or a page.')
+    if a.detail and not a.mark:
+        p.error('--detail requires --mark.')
     if a.mark and not a.out:
         p.error('A mark requires --out.')
     with pymupdf.open(a.pdf) as d:
@@ -98,7 +114,7 @@ def main():
             p.error('Page outside PDF.')
         minimum = .012 if a.panels else .08
         if a.out:
-            print(json.dumps(render(d[page-1],a.figure,a.out,a.mark,minimum)))
+            print(json.dumps(render(d[page-1],a.figure,a.out,a.mark,minimum,a.detail)))
         elif a.page is not None:
             boxes = figures(d[page-1], minimum)
             print(json.dumps(dict(page=page,figures=len(boxes),boxes=[list(b) for b in boxes])))

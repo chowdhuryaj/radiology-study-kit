@@ -8,6 +8,8 @@ Practice a blind read, explain what you saw, check the source, and turn a missed
 
 ## Start with a file or link
 
+For a first session, choose **Copy without installing** on the walkthrough and paste into an approved chat with your resource. Use only material you are allowed to share with that assistant. For local-only processing, use a local environment. “Library only” restricts searches and cannot change how a cloud service processes files.
+
 After the one-time setup below, attach a permitted teaching PDF, slide deck or image, or paste a public article link. Send **`$radiology-study`** in Codex or **Use radiology-study on this** in Claude. No form or separate prompt is required.
 
 Give your read in your own words. The coach responds to the most important gap, waits for a revision, then checks the source and tests a variation. Say **hint**, **show me**, **next**, **misses** or **wrap**. To resume elsewhere, bring the wrap-up and original resource. No background tracking.
@@ -57,6 +59,6 @@ Open the **Radiology Study** folder in the full release as an Obsidian vault. St
 
 ## Privacy and scope
 
-For education only. Verify explanations against the original reference. Use public teaching cases and your own summaries. Keep patient data, restricted questions and licensed material out of unapproved tools. No textbooks, clinical images, paid question banks, decks or private plugins are included.
+For education only. Verify explanations against the original reference. Use teaching resources permitted for your assistant and your own summaries. Keep patient data, restricted questions and licensed material out of unapproved tools. No textbooks, clinical images, paid question banks, decks or private plugins are included.
 
 The walkthrough uses the [Visual Explainer rendering kit](Radiology-Study-Kit/THIRD-PARTY-NOTICES.txt). The source is [first-session.src.html](first-session.src.html).

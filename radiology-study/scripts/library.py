@@ -12,6 +12,7 @@ try:
 except ImportError:
     pymupdf = None
 
+FILLER = set('a an the of in for with example examples image images case cases show find me'.split())
 TEXT = {'.txt', '.md'}
 IMAGES = {'.png', '.jpg', '.jpeg', '.webp', '.tif', '.tiff'}
 
@@ -22,30 +23,40 @@ def words(text):
 
 
 def search(folder, query, limit=8, budget=3000, offset=0):
+    if not str(folder).strip():
+        raise ValueError('Select a specific teaching folder.')
     root = Path(folder).expanduser().resolve(strict=True)
     if not root.is_dir() or root == Path(root.anchor) or root == Path.home() or root in Path.home().parents:
         raise ValueError('Select a specific teaching folder.')
     terms = words(query)
     if not terms or not (1 <= limit <= 50 and budget > 0 and offset >= 0):
         raise ValueError('Provide search terms, limit 1–50, positive budget and nonnegative offset.')
-    wanted = set(terms)
+    wanted = set(terms) - FILLER
+    if not wanted:
+        raise ValueError('Include a finding, anatomy or modality.')
+    prefixes = tuple(t for t in wanted if len(t) >= 5 and t.isalpha())
     hits, counts = [], Counter()
     position = 0
 
     def add(path, text, page=None, kind='text'):
         tokens = words(text)
         found = wanted.intersection(tokens)
+        exact = found.copy()
+        for term in prefixes:
+            if term not in exact and any(token.startswith(term) for token in tokens):
+                found.add(term)
         if not found:
-            return
+            return False
         phrase = (' ' + ' '.join(terms) + ' ') in (' ' + ' '.join(tokens) + ' ')
-        score = 10*len(found) + 6*phrase
+        score = 10*len(found) + 6*phrase - len(found - exact)
         if kind == 'filename only':
             score -= 2
         row = dict(path=str(path.relative_to(root)), page=page, match=kind,
-                   terms=sorted(found), all_terms=found == wanted, score=score)
+                   terms=sorted(found), prefix_matches=sorted(found - exact), all_terms=found == wanted, score=score)
         hits.append(row)
         hits.sort(key=lambda r: -r['score'])
         del hits[limit:]
+        return True
 
     def inaccessible(_):
         counts['inaccessible_directories'] += 1
@@ -79,8 +90,8 @@ def search(folder, query, limit=8, budget=3000, offset=0):
                             text = doc[i].get_text('text')
                             if not text.strip():
                                 counts['pages_without_text'] += 1
-                            add(path, text, i+1, 'page text')
-                            if i == 0 and not wanted.intersection(words(text)):
+                            matched = add(path, text, i+1, 'page text')
+                            if i == 0 and not matched:
                                 add(path,path.stem,kind='filename only')
                 else:
                     position += 1

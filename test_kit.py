@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import pymupdf as pdf
@@ -36,6 +37,39 @@ class KitTest(unittest.TestCase):
             self.assertNotEqual(first.read_bytes(),other.read_bytes())
             self.assertTrue(pdf.Pixmap(str(first)).is_unicolor)
             self.assertFalse(pdf.Pixmap(str(other)).is_unicolor)
+
+            again = Path(tmp)/'again.png'
+            detail = Path(tmp)/'detail.png'
+            render(doc[2],1,again,None)
+            self.assertEqual(first.read_bytes(), again.read_bytes())
+            render(doc[2],1,detail,[50,50,20,20],detail=True)
+            closeup = pdf.Pixmap(str(detail))
+            self.assertLess(closeup.width, pdf.Pixmap(str(first)).width)
+            self.assertFalse(closeup.is_unicolor)
+            with self.assertRaises(ValueError):
+                render(doc[2],1,detail,None,detail=True)
+
+    def test_ranking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'intro.md').write_text('CT example of a case')
+            (root/'target.txt').write_text('pulmonary infarction')
+            (root/'notes.md').write_text('infarcts')
+            (root/'false.md').write_text('CTA')
+            hits = search(root,'CT example of pulmonary infarction')['hits']
+            self.assertEqual([h['path'] for h in hits], ['target.txt','intro.md'])
+            variants = search(root,'infarct')['hits']
+            self.assertEqual(len(variants),2)
+            self.assertTrue(all(h['prefix_matches']==['infarct'] for h in variants))
+            with self.assertRaises(ValueError):
+                search(root,'show me an example')
+            with self.assertRaises(ValueError):
+                search('', 'CT')
+            (root/'teaching.pdf').write_bytes(b'')
+            with patch('library.pymupdf',None):
+                result = search(root,'teaching')
+                self.assertFalse(result['pdf_search_available'])
+                self.assertEqual(result['hits'][0]['match'],'filename only')
 
     def test_library(self):
         with tempfile.TemporaryDirectory() as tmp:
