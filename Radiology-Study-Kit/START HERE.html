@@ -368,14 +368,14 @@ main{max-width:880px;margin:auto}header{margin-bottom:var(--s-4)}h1{font-size:cl
 <div class="rail" aria-label="Walkthrough steps">
 <button aria-pressed="true"><span>1</span>Set up</button><button aria-pressed="false"><span>2</span>Predict</button><button aria-pressed="false"><span>3</span>Read out</button><button aria-pressed="false"><span>4</span>Review</button></div>
 <div class="scene">
-<h2>Which file goes into your chat?</h2>
+<h2>Start with your own teaching material</h2>
 <label for="app">I’m using </label><select id="app"><option>Any chat app</option><option>Claude with Skills</option><option>Codex</option></select>
 <div class="pair"><div><span class="tag">EXTRACTED KIT</span><b>Radiology-Study-Kit</b>
 <div class="tree"><div>START HERE.html</div><div id="txt" class="picked">Coach.txt</div><div id="zip">radiology-study.zip</div><div>Radiology Study/</div><div>Setup and resources.html</div></div></div>
 <div class="sheet"><span class="tag" id="label">NEW CHAT</span><div id="how">Extract the outer ZIP. Attach <b>Coach.txt</b> to a new chat, or paste its contents.</div>
-<div class="msg" id="prompt">Use the radiology-study instructions. Run the demo. Ask one question and wait for my answer.</div>
+<div class="msg" id="prompt">Use radiology-study with the attached teaching resource. Start my first blind read.</div>
 <button data-copy="prompt">Copy first message</button></div></div>
-<p>Expect two grids and a question. You can also practice right here without opening a chat.</p>
+<p>Attach your teaching material or add a public link with the message. Expect one question. To practice here first, try the grid.</p>
 <div class="actions"><button class="go" data-next="1">Try the practice grid</button></div>
 </div>
 <div class="scene" hidden>
@@ -429,7 +429,7 @@ el('app').onchange=()=>{
  el('txt').classList.toggle('picked',!n);el('zip').classList.toggle('picked',!!n)
  el('label').textContent=['NEW CHAT','CLAUDE · CUSTOMIZE','CODEX · SKILLS'][n]
  el('how').innerHTML=[basic,'Extract the outer ZIP. In Customize choose Skills, +, Create skill, then Upload a skill. Upload <b>radiology-study.zip</b> still compressed. Enable it and open a new chat.','Extract both ZIPs. Place the skill folder so the file is at <code>~/.agents/skills/radiology-study/SKILL.md</code>. Start a new session.'][n]
- el('prompt').textContent=n===2?'$radiology-study Run the demo. Ask one question and wait for my answer.':first
+ el('prompt').textContent=n===2?'$radiology-study':first
 }
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
  const p=el(b.dataset.copy), s=p.lastChild.textContent

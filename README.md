@@ -6,6 +6,16 @@ Practice a blind read, explain what you saw, check the source, and turn a missed
 
 [Download the complete study kit](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/Radiology-Study-Kit.zip) · [Download just the skill](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/radiology-study.zip)
 
+## Start with a file or link
+
+After the one-time setup below, attach a permitted teaching PDF, slide deck or image, or paste a public article link. Send **`$radiology-study`** in Codex or **Use radiology-study on this** in Claude. No form or separate prompt is required.
+
+Give your read in your own words. The coach responds to the most important gap, waits for a revision, then checks the source and tests a variation. Say **hint**, **show me**, **next**, **misses** or **wrap**. To resume elsewhere, bring the wrap-up and original resource. No background tracking.
+
+### Optional local image tools
+
+With Python and PyMuPDF available, the installed skill can locate candidate numbered cases followed by report pages, render individual embedded figures and mark a verified area after commitment. It does not upload the file. Other layouts, scans and image-only files require visual verification or a native viewer. Text-only assistants can guide you to the original page. The skill cannot give an assistant access it lacks.
+
 ## [Study my material](https://chowdhuryaj.github.io/radiology-study-kit/Radiology-Study-Kit/study.html)
 
 1. Paste a public link, choose a PDF or slides, or describe a topic. Try the built-in chest X-ray example first.
