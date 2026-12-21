@@ -11,12 +11,12 @@ except ImportError:
     sys.exit("PyMuPDF unavailable. Use the assistant's native PDF viewer instead.")
 
 
-def figures(page):
+def figures(page, minimum=.08):
     # Drop logos and deduplicate repeated drawing calls. Ambiguity needs a human check.
     boxes = []
     for image in page.get_image_info():
         rect = (pymupdf.Rect(image['bbox']) * page.rotation_matrix) & page.rect
-        if rect.get_area() >= .08 * page.rect.get_area() and rect not in boxes:
+        if rect.get_area() >= minimum * page.rect.get_area() and rect not in boxes:
             boxes.append(rect)
     return boxes
 
@@ -40,8 +40,8 @@ def pairs(doc):
     return result
 
 
-def render(page, figure, output, mark):
-    boxes = figures(page)
+def render(page, figure, output, mark, minimum=.08):
+    boxes = figures(page, minimum)
     if not 1 <= figure <= len(boxes):
         raise ValueError('No such figure. Inspect the original page.')
     r = boxes[figure-1]
@@ -69,6 +69,7 @@ def main():
     p.add_argument('pdf',type=Path)
     p.add_argument('--case',type=int)
     p.add_argument('--page',type=int,help='One-based PDF page, for manual figure selection')
+    p.add_argument('--panels',action='store_true',help='Include small article panels in PDF drawing order')
     p.add_argument('--figure',type=int,default=1)
     p.add_argument('--out',type=Path)
     p.add_argument('--mark',nargs=4,type=float,metavar=('X','Y','W','H'))
@@ -95,10 +96,12 @@ def main():
             print(json.dumps(rows[0]))
         if not 1 <= page <= len(d):
             p.error('Page outside PDF.')
+        minimum = .012 if a.panels else .08
         if a.out:
-            print(json.dumps(render(d[page-1],a.figure,a.out,a.mark)))
+            print(json.dumps(render(d[page-1],a.figure,a.out,a.mark,minimum)))
         elif a.page is not None:
-            print(json.dumps(dict(page=page,figures=len(figures(d[page-1])))))
+            boxes = figures(d[page-1], minimum)
+            print(json.dumps(dict(page=page,figures=len(boxes),boxes=[list(b) for b in boxes])))
 
 
 if __name__=='__main__':

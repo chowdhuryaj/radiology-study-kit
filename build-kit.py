@@ -13,7 +13,7 @@ coach = ('Follow these study instructions for this conversation. If I provide a 
          'begin with it immediately.\n\n' + core + '## First run' + rest.split('## First run')[1])
 (kit/'Coach.txt').write_text(coach)
 with ZipFile(kit/'radiology-study.zip', 'w', ZIP_DEFLATED) as z:
-    for path in (skill, skill.parent/'scripts/cases.py'):
+    for path in (skill, skill.parent/'scripts/cases.py', skill.parent/'scripts/library.py'):
         z.write(path)
 
 

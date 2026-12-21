@@ -12,6 +12,16 @@ After the one-time setup below, attach a permitted teaching PDF, slide deck or i
 
 Give your read in your own words. The coach responds to the most important gap, waits for a revision, then checks the source and tests a variation. Say **hint**, **show me**, **next**, **misses** or **wrap**. To resume elsewhere, bring the wrap-up and original resource. No background tracking.
 
+## Find a teaching image or article
+
+1. Give your assistant access to a specific folder of permitted teaching material. Open it as your study project in Codex, select it in [Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), or use it as the working folder in [Gemini CLI](https://geminicli.com/docs/cli/skills/). If the app cannot read folders, attach a permitted file or use public sources. A pasted path alone cannot grant access.
+2. Say **Use radiology-study. Find a CT example of pulmonary infarction in my teaching folder. If needed, find an open article. Show me the image before explaining it.**
+3. Say **library only**, **web only**, or **both** to control the search. During a case, say **show me a comparison image** to keep your place.
+
+The skill searches the selected material first. It checks the caption and actual panel before teaching from it. Public results include a figure or section link. If the image cannot be checked or reused, the coach should give viewing directions and state the limitation. The website generates instructions only. Folder access and browsing happen in your assistant.
+
+The optional library helper searches text-layer PDFs, Markdown and text files. Standalone images are matched by filename only. A folder of scans may require manual review. Keep patient files and private records outside the selected folder. The helper runs locally. Your assistant's own data handling settings still apply.
+
 ### Optional local image tools
 
 With Python and PyMuPDF available, the installed skill can locate candidate numbered cases followed by report pages, render individual embedded figures and mark a verified area after commitment. It does not upload the file. Other layouts, scans and image-only files require visual verification or a native viewer. Text-only assistants can guide you to the original page. The skill cannot give an assistant access it lacks.
@@ -34,6 +44,7 @@ The page builds a prompt on your device. The selected assistant performs source 
 
 - **Any approved AI chat** — attach [Coach.txt](Radiology-Study-Kit/Coach.txt) or paste its contents into a fresh chat.
 - **Claude** — upload the smaller **radiology-study.zip** via [Customize → Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Leave this ZIP compressed.
+- **Gemini CLI** — extract the skill ZIP into `~/.gemini/skills/` or `~/.agents/skills/` and ask “Use radiology-study.” Other Gemini interfaces may require the plain chat version.
 - **Codex** — copy [radiology-study](radiology-study/) into your home directory under `.agents/skills/`. Start a fresh session and invoke `$radiology-study`. [Skill locations](https://developers.openai.com/codex/skills/)
 
 Send this first message.

@@ -10,7 +10,8 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT/'radiology-study/scripts'))
-from cases import pairs, render
+from cases import pairs, render, figures
+from library import search
 
 
 class KitTest(unittest.TestCase):
@@ -36,12 +37,41 @@ class KitTest(unittest.TestCase):
             self.assertTrue(pdf.Pixmap(str(first)).is_unicolor)
             self.assertFalse(pdf.Pixmap(str(other)).is_unicolor)
 
+    def test_library(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root/'Teaching'
+            folder.mkdir()
+            with pdf.open() as doc:
+                doc.new_page()
+                p = doc.new_page()
+                p.insert_text((20,30),'shared signal')
+                pix = pdf.Pixmap(pdf.csRGB, pdf.IRect(0,0,30,30))
+                pix.clear_with(99)
+                p.insert_image(pdf.Rect(30,60,140,170),pixmap=pix)
+                self.assertFalse(figures(p))
+                self.assertEqual(len(figures(p, .012)),1)
+                doc.save(folder/'book.pdf')
+            (folder/'note.md').write_text('signal')
+            (folder/'.hidden.md').write_text('shared signal')
+            (root/'outside.txt').write_text('shared signal')
+            (folder/'external.txt').symlink_to(root/'outside.txt')
+            (folder/'alias').symlink_to(root, target_is_directory=True)
+            first=search(folder,'shared signal',budget=1)
+            self.assertEqual(first['counts']['pages_without_text'],1)
+            second=search(folder,'shared signal',offset=first['next_offset'])
+            self.assertEqual([(x['path'],x['page']) for x in second['hits']],
+                             [('book.pdf',2),('note.md',None)])
+            self.assertIsNone(second['next_offset'])
+            with self.assertRaises(ValueError):
+                search(Path.home(),'signal')
+
     def test_distribution(self):
         with ZipFile(ROOT/'Radiology-Study-Kit.zip') as z:
             self.assertIsNone(z.testzip())
             self.assertFalse(any(n.lower().endswith(('.pdf','.png','.jpg','.json')) for n in z.namelist()))
             with ZipFile(io.BytesIO(z.read('Radiology-Study-Kit/radiology-study.zip'))) as small:
-                self.assertEqual(set(small.namelist()),{'radiology-study/SKILL.md','radiology-study/scripts/cases.py'})
+                self.assertEqual(set(small.namelist()),{'radiology-study/SKILL.md','radiology-study/scripts/cases.py','radiology-study/scripts/library.py'})
                 for path in small.namelist():
                     self.assertEqual(small.read(path),(ROOT/path).read_bytes())
 
