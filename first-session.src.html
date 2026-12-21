@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-register="paper">
+<head>
+<title>Your first radiology study session</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+main{max-width:880px;margin:auto}header{margin-bottom:var(--s-4)}h1{font-size:clamp(2rem,5vw,3.4rem)}button,select{font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border-bright);padding:var(--s-2) var(--s-3);border-radius:var(--r-1)}button:hover,button[aria-pressed=true],.go{background:var(--accent-dim);border-color:var(--accent)}button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent);font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid var(--accent)}.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-1)}.rail button{text-align:left;font-size:var(--t-small);padding:var(--s-2)}.rail span,.tag{display:block;font:var(--t-label) monospace;color:var(--text-dim);margin-bottom:var(--s-1)}.scene{padding-block:var(--s-4)}.pair{display:grid;grid-template-columns:2fr 3fr;gap:var(--s-4);align-items:start;margin-block:var(--s-4)}.tree{border-left:1px solid var(--border-bright);padding-left:var(--s-3);margin-left:var(--s-2)}.tree div{padding:var(--s-2);overflow-wrap:anywhere}.picked{background:var(--accent-dim);font-weight:700}.sheet{border:1px solid var(--border-bright);padding:var(--s-4);border-radius:var(--r-2)}.msg{padding:var(--s-3);background:var(--surface);margin:var(--s-2) 0 var(--s-3);overflow-wrap:anywhere}.mine{margin-left:8%;background:var(--accent-dim)}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin-top:var(--s-3)}.films{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);background:#121e25;color:#eee;padding:var(--s-3);border-radius:var(--r-2)}.grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:220px;margin:auto;gap:4px}.grid>*{display:grid;place-items:center;aspect-ratio:1;padding:0;background:transparent;color:#e5edf0;font-size:clamp(20px,4vw,36px);line-height:1}.grid button{border:1px solid #61737e}.grid button:hover,.grid button:focus-visible{background:#374b56}.grid .hit{outline:3px solid #ffca70}.grid .miss{text-decoration:line-through}.films b{font-family:monospace}.feedback{padding-block:var(--s-3)}[hidden]{display:none!important}summary{cursor:pointer}a,code{overflow-wrap:anywhere}.scene p{margin-block:var(--s-2)}.scene h2{font-size:var(--t-h2);margin-bottom:var(--s-3)}.scene li{margin-bottom:var(--s-2)}.foot{border-top:1px solid var(--border);padding-block:var(--s-3);font-size:var(--t-small)}@media(max-width:580px){.pair{grid-template-columns:1fr}.rail button{font-size:.83rem;padding:6px}.tree{display:grid;grid-template-columns:1fr 1fr;font-size:.88rem}.films{padding:8px;gap:8px}.sheet{padding:var(--s-3)}}
+</style></head>
+<body><main>
+<header><p class="eyebrow">Radiology study kit &nbsp; / &nbsp; First session</p>
+<h1>Read the image before the answer.</h1>
+<p class="lead">Choose your chat app, try a blind read, then save one clue to test tomorrow.</p></header>
+<figure>
+<div class="rail" aria-label="Walkthrough steps">
+<button aria-pressed="true"><span>1</span>Set up</button><button aria-pressed="false"><span>2</span>Predict</button><button aria-pressed="false"><span>3</span>Read out</button><button aria-pressed="false"><span>4</span>Review</button></div>
+<div class="scene">
+<h2>Which file goes into your chat?</h2>
+<label for="app">I’m using </label><select id="app"><option>Any chat app</option><option>Claude with Skills</option><option>Codex</option></select>
+<div class="pair"><div><span class="tag">EXTRACTED KIT</span><b>Radiology-Study-Kit</b>
+<div class="tree"><div>START HERE.html</div><div id="txt" class="picked">Coach.txt</div><div id="zip">radiology-study.zip</div><div>Radiology Study/</div><div>Setup and resources.html</div></div></div>
+<div class="sheet"><span class="tag" id="label">NEW CHAT</span><div id="how">Extract the outer ZIP. Attach <b>Coach.txt</b> to a new chat, or paste its contents.</div>
+<div class="msg" id="prompt">Use the radiology-study instructions. Run the demo. Ask one question and wait for my answer.</div>
+<button data-copy="prompt">Copy first message</button></div></div>
+<p>Expect two grids and a question. You can also practice right here without opening a chat.</p>
+<div class="actions"><button class="go" data-next="1">Try the practice grid</button></div>
+</div>
+<div class="scene" hidden>
+<h2>Tap the cell in B that changed.</h2>
+<p>Compare each row from your left to your right. This is a practice pattern, not a scan.</p>
+<div class="films"><div><b>A · Reference</b><div class="grid" id="gridA"></div></div><div><b>B · Your read</b><div class="grid" id="gridB"></div></div></div>
+<div id="result" class="feedback" aria-live="polite">Make a prediction before checking the answer.</div>
+<div class="actions"><button id="retry">New pattern</button><button id="reveal">Show answer</button><button class="go" data-next="2">Try a teaching case</button></div>
+</div>
+<div class="scene" hidden>
+<h2>Give your impression before reading the caption.</h2>
+<p>Open a teaching image in your own book or <a href="https://radiologyassistant.nl/chest/chest-x-ray/basic-interpretation" target="_blank" rel="noopener">The Radiology Assistant</a>. Cover the explanation. Pick another image if the title gives it away.</p>
+<div class="msg mine" id="read"><span class="tag">YOU · REPLACE THE BRACKETS</span>I’m viewing a teaching image privately. I see [finding] at [location]. My impression is [one sentence]. Ask one question about my evidence and let me revise. You cannot see the image.</div>
+<button data-copy="read">Copy readout prompt</button>
+<div class="msg"><span class="tag">COACH · EXAMPLE REPLY</span>Which visible feature supports your impression over the closest alternative?</div>
+<details><summary>After you revise, open the source and check your read</summary>
+<p>Read the caption. Check the location, diagnosis and deciding feature. Keep disagreements open if the source is unclear.</p>
+<div class="msg mine" id="check">My first read was [impression]. The source shows [your summary]. I missed [clue]. Make one retry question and put the answer and source [page or link] separately.</div><button data-copy="check">Copy follow-up</button></details>
+<div class="actions"><button class="go" data-next="3">Save the missed clue</button></div>
+</div>
+<div class="scene" hidden>
+<h2>Keep the question visible and the answer folded.</h2>
+<div class="pair"><div><span class="tag">OBSIDIAN · OPTIONAL</span><b>Radiology Study/</b><div class="tree"><div>Start here.md</div><div>10 Studying/</div><div class="picked">Session template.md</div><div>Library/</div><div>Attachments/</div></div></div>
+<div class="sheet"><span class="tag">EXAMPLE · TOMORROW’S REVIEW</span><div class="grid" style="background:#121e25"><span>○</span><span>○</span><span>○</span><span>○</span><span>○</span><span>○</span><span>○</span><span>●</span><span>○</span></div>
+<p>Where is the filled circle? Name the row and column.</p>
+<details><summary>Check my answer</summary><p>Bottom row, middle column. My first answer only named the row. Next time I’ll specify both coordinates.</p><small>Source — the practice grid above.</small></details></div></div>
+<p><b>Obsidian</b> · Open folder as vault, select <b>Radiology Study</b> and open <b>Start here</b>. Duplicate <b>Session template</b> for your case. Use Reading view to hide the answer.</p>
+<p><b>Anki</b> · Search Browse for the clue first. If it’s missing, add a Basic card with the question on the front and the answer, clue and source on the back.</p>
+<p><b>Chat only</b> · Save the question in your notes. Tomorrow, answer it before opening the explanation. Try a different image if you get it right.</p>
+<div class="actions"><button data-next="1">Practice again</button><a href="Setup%20and%20resources.html">Open the full setup guide</a></div>
+</div>
+<figcaption><span class="fig-n"></span><span id="caption">Choose one setup route and keep the other files for later.</span></figcaption>
+</figure>
+<div class="foot"><a href="Setup%20and%20resources.html">Apps, books and troubleshooting</a> · <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude</a> · <a href="https://developers.openai.com/codex/skills/">Codex</a> · <a href="https://help.obsidian.md/vault">Obsidian</a> · <a href="https://docs.ankiweb.net/browsing.html">Anki</a>
+<p>Use published teaching examples and your own words. Keep patient data, restricted questions and licensed files out of chat. Verify medical explanations at the source.</p></div>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const steps=[...document.querySelectorAll('.rail button')], scenes=[...document.querySelectorAll('.scene')]
+function show(i){
+ steps.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);scenes[j].hidden=i!==j})
+ el('caption').textContent=['Choose one setup route and keep the other files for later.','The two grids provide immediate feedback on your first prediction.','A blind read preserves your original reasoning before the source reveals the answer.','A folded answer lets you test the same clue again tomorrow.'][i]
+ steps[i].focus({preventScroll:true})
+ if(steps[0].getBoundingClientRect().top<0)steps[0].scrollIntoView({block:'start'})
+}
+steps.forEach((b,i)=>b.onclick=()=>show(i))
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(+b.dataset.next===1)pattern();show(+b.dataset.next)})
+const first=el('prompt').textContent, basic=el('how').innerHTML
+el('app').onchange=()=>{
+ const n=el('app').selectedIndex
+ el('txt').classList.toggle('picked',!n);el('zip').classList.toggle('picked',!!n)
+ el('label').textContent=['NEW CHAT','CLAUDE · CUSTOMIZE','CODEX · SKILLS'][n]
+ el('how').innerHTML=[basic,'Extract the outer ZIP. In Customize choose Skills, +, Create skill, then Upload a skill. Upload <b>radiology-study.zip</b> still compressed. Enable it and open a new chat.','Extract both ZIPs. Place the skill folder so the file is at <code>~/.agents/skills/radiology-study/SKILL.md</code>. Start a new session.'][n]
+ el('prompt').textContent=n===2?'$radiology-study Run the demo. Ask one question and wait for my answer.':first
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const p=el(b.dataset.copy), s=p.lastChild.textContent
+ try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(p.lastChild);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected · copy manually'}
+ setTimeout(()=>b.textContent='Copy prompt',2600)
+})
+let key=-1,locked=false
+function locationName(i){return ['top','middle','bottom'][Math.floor(i/3)]+' row, '+['left','middle','right'][i%3]+' column'}
+function pattern(){
+ key=(key+1+Math.floor(Math.random()*8))%9;locked=false
+ el('gridA').replaceChildren();el('gridB').replaceChildren()
+ for(let i=0;i<9;i++){
+ const a=document.createElement('span'),b=document.createElement('button')
+ a.textContent='○';b.textContent=i===key?'●':'○';b.setAttribute('aria-label',locationName(i)+(i===key?', filled':', empty'))
+ b.onclick=()=>grade(i);el('gridA').append(a);el('gridB').append(b)
+ }
+ el('result').textContent='Make a prediction before checking the answer.'
+}
+function grade(i){
+ if(locked)return
+ locked=true
+ const cells=el('gridB').children
+ cells[key].classList.add('hit')
+ if(i>=0&&i!==key)cells[i].classList.add('miss')
+ el('result').textContent=(i===key?'Correct. ':i<0?'Answer shown. ':'You chose the '+locationName(i)+'. Try another pattern. ')+'The circle filled in at the '+locationName(key)+'. The other cells match A.'
+}
+el('retry').onclick=pattern;el('reveal').onclick=()=>grade(-1);pattern()
+</script></body></html>

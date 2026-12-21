@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radiology study • First session</title>
+<style>
+body{margin:0 auto;padding:2rem 5% 5rem;max-width:740px;color:#173448;background:#faf9f4;font:17px/1.55 system-ui}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,7vw,3.5rem);margin:.6em 0 .35em}h2{margin-top:2em;font-size:1.55rem}small,a,summary{color:#00675c}small{font-weight:bold;letter-spacing:.12em}summary{cursor:pointer;font-weight:650;padding:.7rem 0}details{border-top:1px solid #baccc8}li{margin-bottom:.5em}blockquote,pre{margin:1em 0;padding:1em;background:#e1eeea;border-left:4px solid #087463}pre{font-size:1.2rem;text-align:center}code{overflow-wrap:anywhere}a{font-weight:600}aside{font-size:.92em;border-top:2px solid #173448;padding-top:1em;margin-top:2em}@media print{details>*{display:block}}
+</style>
+<small>RADIOLOGY &nbsp; / &nbsp; RESIDENT STUDY GUIDE</small>
+<h1>Read once before you peek.</h1>
+<p>Start with one image. Commit to a finding, check the source, then try the part you missed again. You can do the first session with just a browser and an approved AI chat.</p>
+<h2>1 &nbsp; Try the rhythm</h2>
+<p>Look at A and B. Say which cell changed, using your left and right.</p>
+<pre>A       B
+○ ○ ○   ○ ○ ○
+○ ○ ○   ○ ○ ○
+○ ○ ○   ○ ● ○</pre>
+<details><summary>Check my answer</summary><p>Bottom middle. Only the second circle in the last row filled in. If you said “the bottom,” go back and localize it to one column. The grids above are the answer key.</p><p>That is the level of precision to aim for in your first description. The coach will give you a fresh pattern.</p></details>
+<h2>2 &nbsp; Pick one way to start</h2>
+<details open><summary>Any AI chat · easiest first session</summary>
+<ol><li>Open a fresh chat in your usual approved assistant.</li><li>Attach <a href="Coach.txt">Coach.txt</a> from this folder. If attachments are unavailable, open the file and paste all its text.</li><li>Send the message below. In a new conversation, supply the file again.</li></ol></details>
+<details><summary>Claude · keep the skill installed</summary><ol><li>Open Customize → Skills. Choose + → Create skill → Upload a skill.</li><li>Select <b>radiology-study.zip</b> inside this kit. Keep that inner ZIP compressed. Enable the skill.</li><li>Start a new chat. If the option is unavailable, use Coach.txt. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude setup help</a></li></ol></details>
+<details><summary>Codex · use the skill across projects</summary><ol><li>Extract <b>radiology-study.zip</b>. Find the folder containing SKILL.md.</li><li>Copy that folder so the file is at <code>~/.agents/skills/radiology-study/SKILL.md</code> under your home directory. Create missing folders. On Mac use Finder → Go → Go to Folder and enter <code>~/.agents/skills</code>. On Windows use <code>%USERPROFILE%\.agents\skills</code> in Explorer.</li><li>Open a fresh session and type <code>$radiology-study</code> before the sample message. If missing, check for a doubled folder and restart. <a href="https://developers.openai.com/codex/skills/">Codex skill locations</a></li></ol></details>
+<p><b>First message</b> · Copy this into your chat.</p>
+<blockquote>Use the radiology-study instructions. Run the demo. Ask me one question at a time and wait for my answer.</blockquote>
+<p><b>Success looks like</b> two grids and one question. If you see the solution immediately, send “Give me a new pattern. End your turn after asking where it changed.”</p>
+<h2>3 &nbsp; Do a real case</h2>
+<ol><li>Open an unfamiliar image from your program’s teaching collection or <a href="https://radiologyassistant.nl/chest/chest-x-ray/basic-interpretation">Chest X-Ray — Basic Interpretation</a>. Keep the caption and discussion covered. If the heading gives it away, pick another example.</li>
+<li>Look away from the article. Say what you see, where it is and what you think it means. Keep the image on your own screen.</li>
+<li>Send the prompt below with your own words in brackets.</li></ol>
+<blockquote>I’m viewing a published teaching case privately. My findings are [description]. My impression is [one sentence]. Ask one question about the evidence. Let me revise before I check the source. You cannot see the image.</blockquote>
+<p>Read the caption after revising. Compare it with your first read. Send a permitted summary of the deciding clue and a link. If the coach cannot open it, check the explanation yourself and leave unsupported points ungraded.</p>
+<blockquote>My source says [your summary]. I missed [cue]. Help me write one question to retry tomorrow. Keep the answer separate.</blockquote>
+<h2>4 &nbsp; Save only what you need</h2>
+<details><summary>Obsidian · keep your cases and sources together</summary>
+<ol><li>Install <a href="https://obsidian.md/download">Obsidian</a>. Move the included <b>Radiology Study</b> folder somewhere private and easy to find.</li><li>In the <a href="https://help.obsidian.md/vault">vault switcher</a>, choose Open folder as vault and select that folder. A vault is just your notebook folder. No community plugins are needed.</li><li>Open <b>Start here</b>, then <b>Practice 01</b>. Use Reading view if the answer is visible in the editor.</li><li>Duplicate <b>Session template</b> for your case. Paste your first attempt before adding the correction. Keep each line of the folded answer prefixed with <code>&gt;</code>.</li><li>For a permitted local PDF, put it in Library. Adapt <code>[[Library/Book.pdf#page=12|View source]]</code> to the real filename and viewer page. Click to check it. Keep identifying titles inside the reveal.</li></ol></details>
+<details><summary>Anki · bring back a recurring miss</summary>
+<ol><li>Install <a href="https://apps.ankiweb.net/">Anki</a> on desktop if you want scheduled review.</li><li>Open <a href="https://docs.ankiweb.net/browsing.html">Browse</a>. Search your own deck for the anatomy or sign. Read the actual question before deciding it matches.</li><li>If missing, choose Add and a Basic note. Put the one question on the front. Put the answer, distinguishing cue and source on the back. Check it before saving.</li></ol>
+<blockquote>Draft one card for my miss. Test only the feature I overlooked. Leave my deck unchanged.</blockquote></details>
+<details><summary>Question bank · turn a block into a short review</summary>
+<p>Use a bank you already have through your program. Finish the block first. Write the concepts you missed in your own words and omit restricted content.</p>
+<blockquote>I confused [A] and [B] because I focused on [cue]. Ask me to predict the difference. After I answer, check it against [source], make a two-row comparison and retry my miss.</blockquote>
+<p>For blind scoring, use original practice questions and keep the key separate until both you and the coach have committed.</p></details>
+<details><summary>Reference shelf · choose one resource for the task</summary>
+<ul><li><b>Scope</b> — start with your rotation objectives or board blueprint.</li><li><b>Explanation</b> — look up one topic in your institution’s copy of <i>Core Radiology</i> or a subspecialty volume of <i>The Requisites</i>.</li><li><b>Images</b> — try <i>Case Review</i> or <a href="https://radiologyassistant.nl/">The Radiology Assistant</a>. Check the figure caption and answer.</li><li><b>Current guidance</b> — check your local protocol and the relevant society document. For imaging selection in the US start at <a href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria">ACR Appropriateness Criteria</a>. Use <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> to locate papers and check the original text.</li></ul>
+<p>No purchase needed for the demo. The full workflow can use LumiDX for questions, Lumi Lessons for explanations, Study Ink for annotations and Table Recall for playable tables. These custom tools and the Mastering Radiology deck are separate. The prompts here work without them.</p></details>
+<h2>5 &nbsp; Come back tomorrow</h2>
+<p>Answer yesterday’s question with the explanation closed. If you get it right, test the same clue on a different image. If you miss again, mark exactly where to look and replay it once.</p>
+<aside><b>Keep this educational.</b> Use published teaching material within its terms. Never send patient data, clinical screenshots, restricted question text or licensed files to an unapproved service. Use your own summaries. Check every clinical claim at its source. This kit has no access to your files or cards by itself.</aside></html>
