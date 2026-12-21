@@ -2,12 +2,14 @@
 
 Practice a blind read, explain what you saw, check the source, and turn a missed clue into tomorrow’s question.
 
-**[Download the complete study kit](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/Radiology-Study-Kit.zip)** · [Download just the skill](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/radiology-study.zip)
+**[Try the interactive walkthrough in your browser](https://chowdhuryaj.github.io/radiology-study-kit/)** — no download or sign-in needed.
+
+[Download the complete study kit](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/Radiology-Study-Kit.zip) · [Download just the skill](https://github.com/chowdhuryaj/radiology-study-kit/releases/latest/download/radiology-study.zip)
 
 ## First session
 
-1. Extract the complete kit. Open **START HERE.html** in a browser.
-2. Choose your chat app. You can try the interactive grid before setting anything up.
+1. Open the [walkthrough](https://chowdhuryaj.github.io/radiology-study-kit/) or extract the offline kit and open **START HERE.html**.
+2. Select **Try the practice grid**. You can copy the coach instructions into your chat whenever you’re ready.
 3. Follow the walkthrough to practice a teaching case. Open **Setup and resources.html** for books, app links and troubleshooting.
 
 ## Choose one setup
